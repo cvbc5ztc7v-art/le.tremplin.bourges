@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Le TREMPLIN – visite libre</title>
+<meta name="description" content="Visite libre en 360° du projet Le TREMPLIN (CESAL, Bourges) : enseignement, résidence, salle polyvalente.">
+<meta name="theme-color" content="#111214">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #111214; --panel: rgba(17,18,20,.86); --text: #f4f2ee; --muted: #b8b4ac; --accent: #e8b04a; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; overflow: hidden; }
+  #pano { position: fixed; inset: 0; }
+  header { position: fixed; top: 0; left: 0; right: 0; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; display: flex; align-items: center; gap: 12px;
+           background: linear-gradient(to bottom, rgba(0,0,0,.65), rgba(0,0,0,0)); z-index: 10; pointer-events: none; }
+  header .brand { font-weight: 700; letter-spacing: .04em; font-size: 15px; }
+  header .place { font-size: 13px; color: var(--muted); }
+  header .place b { color: var(--text); font-weight: 600; }
+  .bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; gap: 8px; z-index: 10; }
+  .btn { background: var(--panel); color: var(--text); border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 11px 16px; font: 600 14px Inter, sans-serif;
+         backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); cursor: pointer; }
+  .btn.on { border-color: var(--accent); color: var(--accent); }
+  #menu { position: fixed; left: 0; right: 0; bottom: 0; max-height: 72vh; overflow: auto; background: var(--panel); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+          border-radius: 18px 18px 0 0; padding: 14px 16px calc(80px + env(safe-area-inset-bottom)); transform: translateY(110%); transition: transform .3s ease; z-index: 9; }
+  #menu.open { transform: translateY(0); }
+  #menu h3 { margin: 14px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); }
+  #menu .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  #menu .item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 12px; background: rgba(255,255,255,.06); cursor: pointer; font-size: 13px; }
+  #menu .item img { width: 54px; height: 32px; object-fit: cover; border-radius: 6px; flex: none; }
+  #menu .item.cur { outline: 2px solid var(--accent); }
+  .hs { width: 0; height: 0; }
+  .hs .pill { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; white-space: nowrap;
+              background: rgba(255,255,255,.92); color: #16171a; padding: 7px 12px 7px 8px; border-radius: 999px; font: 600 13px Inter, sans-serif;
+              box-shadow: 0 6px 18px rgba(0,0,0,.35); cursor: pointer; }
+  .hs .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; color: #16171a; font-size: 13px; }
+  #hint { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--panel); padding: 14px 18px; border-radius: 14px; font-size: 14px;
+          text-align: center; z-index: 11; transition: opacity .6s; pointer-events: none; }
+  .pnlm-load-box { background: var(--panel) !important; border-radius: 14px !important; }
+  .pnlm-controls-container { top: calc(54px + env(safe-area-inset-top)) !important; }
+</style>
+</head>
+<body>
+<div id="pano"></div>
+<header><div class="brand">LE TREMPLIN</div><div class="place" id="place"></div></header>
+<div id="hint">Glissez pour regarder autour de vous<br>Touchez les étiquettes pour vous déplacer</div>
+<div id="menu"></div>
+<div class="bar">
+  <button class="btn" id="bMenu">☰ Lieux</button>
+  <button class="btn" id="bGyro">📱 Gyroscope</button>
+  <button class="btn" id="bFull">⛶</button>
+</div>
+<script>window.TOUR = {"nodes": {"parvis": {"title": "Parvis rue Louis Mallet (la proue)", "group": "Extérieur", "yaw": 0.0, "hotspots": [{"target": "porche", "text": "Retour : Porche d'entrée", "yaw": 85.0, "pitch": -10}, {"target": "cour", "text": "Vers la cour", "yaw": -168.1, "pitch": -10}], "image": "panos/parvis.jpg"}, "porche": {"title": "Porche d'entrée", "group": "Extérieur", "yaw": 176.6, "hotspots": [{"target": "hall", "text": "Retour : Hall d'accueil", "yaw": 177.6, "pitch": 1.0}, {"target": "parvis", "text": "Vers la rue", "yaw": -95.0, "pitch": -10}, {"target": "parking", "text": "Rampe vers le parking", "yaw": 170.9, "pitch": -2.7}, {"target": "cour", "text": "Vers la cour", "yaw": -160.3, "pitch": -10}], "image": "panos/porche.jpg"}, "cour": {"title": "Cour intérieure", "group": "Extérieur", "yaw": 0.0, "hotspots": [{"target": "polyvalente", "text": "Entrer dans la salle polyvalente", "yaw": -170.8, "pitch": 4.2}, {"target": "porche", "text": "Retour : Porche d'entrée", "yaw": 19.7, "pitch": -10}, {"target": "parvis", "text": "Retour : Parvis rue Louis Mallet (la proue)", "yaw": 11.9, "pitch": -10}], "image": "panos/cour.jpg"}, "rue_sud": {"title": "Rue au sud (façade enseignement)", "group": "Extérieur", "yaw": 0.0, "hotspots": [{"target": "circulation", "text": "Entrée de l'enseignement", "yaw": -97.0, "pitch": -5.8}], "image": "panos/rue_sud.jpg"}, "polyvalente": {"title": "Salle polyvalente", "group": "Annexe", "yaw": 0.0, "hotspots": [{"target": "cour", "text": "Retour : Cour intérieure", "yaw": 9.2, "pitch": -4.2}], "image": "panos/polyvalente.jpg"}, "hall": {"title": "Hall d'accueil", "group": "RdC haut", "yaw": 0.0, "hotspots": [{"target": "cafeteria", "text": "Cafétéria", "yaw": 156.1, "pitch": -10}, {"target": "restaurant", "text": "Restaurant", "yaw": -164.7, "pitch": -10}, {"target": "golf", "text": "Simulateur de golf", "yaw": 81.3, "pitch": -10}, {"target": "popup", "text": "Pop-up vêtements", "yaw": 43.6, "pitch": -10}, {"target": "circulation", "text": "Retour : Circulation RdC bas", "yaw": 88.4, "pitch": -30}, {"target": "porche", "text": "Vers le porche", "yaw": -2.4, "pitch": -1.0}, {"target": "couloir", "text": "Ascenseur vers la résidence", "yaw": -117.6, "pitch": 30}, {"target": "terrasse", "text": "Vers la terrasse", "yaw": 149.3, "pitch": -10}], "image": "panos/hall.jpg"}, "cafeteria": {"title": "Cafétéria", "group": "RdC haut", "yaw": 0.0, "hotspots": [{"target": "hall", "text": "Sortir : Hall d'accueil", "yaw": -146.5, "pitch": -10}], "image": "panos/cafeteria.jpg"}, "restaurant": {"title": "Restaurant", "group": "RdC haut", "yaw": 0.0, "hotspots": [{"target": "hall", "text": "Sortir : Hall d'accueil", "yaw": -1.4, "pitch": -10}, {"target": "cuisine", "text": "Cuisine", "yaw": -95.4, "pitch": -10}], "image": "panos/restaurant.jpg"}, "cuisine": {"title": "Cuisine", "group": "RdC haut", "yaw": 0.0, "hotspots": [{"target": "restaurant", "text": "Sortir : Restaurant", "yaw": 64.2, "pitch": -10}], "image": "panos/cuisine.jpg"}, "golf": {"title": "Simulateur de golf", "group": "RdC haut", "yaw": 0.0, "hotspots": [{"target": "hall", "text": "Sortir : Hall d'accueil", "yaw": -113.1, "pitch": -10}], "image": "panos/golf.jpg"}, "popup": {"title": "Pop-up vêtements", "group": "RdC haut", "yaw": 0.0, "hotspots": [{"target": "hall", "text": "Sortir : Hall d'accueil", "yaw": -162.5, "pitch": -10}], "image": "panos/popup.jpg"}, "terrasse": {"title": "Terrasse (vue sur le patio)", "group": "RdC haut", "yaw": 0.0, "hotspots": [{"target": "patio", "text": "Descendre au patio", "yaw": -113.0, "pitch": -30}, {"target": "hall", "text": "Retour : Hall d'accueil", "yaw": -30.7, "pitch": -10}], "image": "panos/terrasse.jpg"}, "circulation": {"title": "Circulation RdC bas", "group": "RdC bas", "yaw": 0.0, "hotspots": [{"target": "muscu", "text": "Salle de musculation", "yaw": -177.9, "pitch": -10}, {"target": "boxe", "text": "Salle de boxe", "yaw": -145.1, "pitch": -10}, {"target": "danse", "text": "Salle de danse", "yaw": -175.3, "pitch": -10}, {"target": "vestiaire", "text": "Vestiaires", "yaw": 125.7, "pitch": -10}, {"target": "escalade", "text": "Salle d'escalade", "yaw": -91.8, "pitch": -10}, {"target": "studio", "text": "Studio musique", "yaw": -148.5, "pitch": -10}, {"target": "cinema", "text": "Cinéma", "yaw": 119.0, "pitch": -10}, {"target": "art", "text": "Atelier d'art", "yaw": 34.9, "pitch": -10}, {"target": "wc", "text": "Sanitaires", "yaw": 24.3, "pitch": -10}, {"target": "hall", "text": "Escalier vers le RdC haut", "yaw": -91.6, "pitch": 30}, {"target": "rue_sud", "text": "Retour : Rue au sud (façade enseignement)", "yaw": 83.0, "pitch": 5.8}], "image": "panos/circulation.jpg"}, "muscu": {"title": "Salle de musculation", "group": "RdC bas", "yaw": 0.0, "hotspots": [{"target": "circulation", "text": "Sortir : Circulation RdC bas", "yaw": -73.1, "pitch": -10}, {"target": "patio", "text": "Retour : Patio street workout", "yaw": -42.0, "pitch": -10}], "image": "panos/muscu.jpg"}, "boxe": {"title": "Salle de boxe", "group": "RdC bas", "yaw": 0.0, "hotspots": [{"target": "circulation", "text": "Sortir : Circulation RdC bas", "yaw": -15.7, "pitch": -10}, {"target": "patio", "text": "Retour : Patio street workout", "yaw": 96.6, "pitch": -10}], "image": "panos/boxe.jpg"}, "patio": {"title": "Patio street workout", "group": "RdC bas", "yaw": 0.0, "hotspots": [{"target": "terrasse", "text": "Retour : Terrasse (vue sur le patio)", "yaw": 67.0, "pitch": 30}, {"target": "muscu", "text": "Vers la muscu", "yaw": 138.0, "pitch": -10}, {"target": "boxe", "text": "Vers la boxe", "yaw": -83.4, "pitch": -10}], "image": "panos/patio.jpg"}, "danse": {"title": "Salle de danse", "group": "RdC bas", "yaw": 0.0, "hotspots": [{"target": "circulation", "text": "Sortir : Circulation RdC bas", "yaw": -8.8, "pitch": -10}], "image": "panos/danse.jpg"}, "vestiaire": {"title": "Vestiaires", "group": "RdC bas", "yaw": 0.0, "hotspots": [{"target": "circulation", "text": "Sortir : Circulation RdC bas", "yaw": -3.3, "pitch": -10}], "image": "panos/vestiaire.jpg"}, "escalade": {"title": "Salle d'escalade", "group": "RdC bas", "yaw": 0.0, "hotspots": [{"target": "circulation", "text": "Sortir : Circulation RdC bas", "yaw": 58.4, "pitch": -10}], "image": "panos/escalade.jpg"}, "studio": {"title": "Studio musique", "group": "RdC bas", "yaw": 0.0, "hotspots": [{"target": "circulation", "text": "Sortir : Circulation RdC bas", "yaw": -6.2, "pitch": -10}], "image": "panos/studio.jpg"}, "cinema": {"title": "Cinéma", "group": "RdC bas", "yaw": -135.1, "hotspots": [{"target": "circulation", "text": "Sortir : Circulation RdC bas", "yaw": -170.9, "pitch": -10}], "image": "panos/cinema.jpg"}, "art": {"title": "Atelier d'art", "group": "RdC bas", "yaw": 0.0, "hotspots": [{"target": "circulation", "text": "Sortir : Circulation RdC bas", "yaw": -164.2, "pitch": -10}], "image": "panos/art.jpg"}, "wc": {"title": "Sanitaires", "group": "RdC bas", "yaw": 0.0, "hotspots": [{"target": "circulation", "text": "Sortir : Circulation RdC bas", "yaw": 123.6, "pitch": -10}], "image": "panos/wc.jpg"}, "couloir": {"title": "Couloir de la résidence (R+2)", "group": "Résidence", "yaw": -0.8, "hotspots": [{"target": "hall", "text": "Retour : Hall d'accueil", "yaw": 62.4, "pitch": -30}, {"target": "grand_logement", "text": "Entrer dans le logement", "yaw": 6.9, "pitch": -10}, {"target": "petit_logement", "text": "Escalier vers le R+1", "yaw": 6.9, "pitch": -7.4}], "image": "panos/couloir.jpg"}, "grand_logement": {"title": "Grand logement (R+2 / R+3)", "group": "Résidence", "yaw": 158.8, "hotspots": [{"target": "couloir", "text": "Retour : Couloir de la résidence (R+2)", "yaw": -173.1, "pitch": -10}], "image": "panos/grand_logement.jpg"}, "petit_logement": {"title": "Petit logement (R+1 / R+4)", "group": "Résidence", "yaw": 109.4, "hotspots": [{"target": "couloir", "text": "Retour : Couloir de la résidence (R+2)", "yaw": -173.1, "pitch": 7.4}], "image": "panos/petit_logement.jpg"}, "parking": {"title": "Parking", "group": "Sous-sol", "yaw": -2.9, "hotspots": [{"target": "porche", "text": "Retour : Porche d'entrée", "yaw": -9.1, "pitch": 2.7}], "image": "panos/parking.jpg"}}, "order": ["parvis", "porche", "cour", "rue_sud", "polyvalente", "hall", "cafeteria", "restaurant", "cuisine", "golf", "popup", "terrasse", "circulation", "muscu", "boxe", "patio", "danse", "vestiaire", "escalade", "studio", "cinema", "art", "wc", "couloir", "grand_logement", "petit_logement", "parking"]};</script>
+<script>
+(async function () {
+  const tour = window.TOUR;
+  const groups = ['Extérieur', 'RdC haut', 'RdC bas', 'Résidence', 'Annexe', 'Sous-sol'];
+  const scenes = {};
+  for (const id of tour.order) {
+    const n = tour.nodes[id];
+    // étiquettes proches : on les étage en hauteur pour qu'elles ne se chevauchent pas
+    const hsSorted = [...n.hotspots].sort((a, b) => a.yaw - b.yaw);
+    for (let i = 1; i < hsSorted.length; i++) {
+      const d = Math.abs(hsSorted[i].yaw - hsSorted[i - 1].yaw);
+      if (d < 14) hsSorted[i].pitch = hsSorted[i - 1].pitch + 7;
+    }
+    scenes[id] = {
+      title: n.title, type: 'equirectangular', panorama: n.image, yaw: n.yaw, pitch: 0, hfov: 100,
+      hotSpots: n.hotspots.map(h => ({
+        pitch: h.pitch, yaw: h.yaw, type: 'scene', sceneId: h.target, cssClass: 'hs',
+        createTooltipFunc: (div, txt) => { div.innerHTML = '<div class="pill"><span class="dot">➜</span>' + txt + '</div>'; }, createTooltipArgs: h.text
+      }))
+    };
+  }
+  const start = new URLSearchParams(location.search).get('lieu') || 'hall';
+  const viewer = pannellum.viewer('pano', {
+    default: { firstScene: scenes[start] ? start : tour.order[0], sceneFadeDuration: 700, autoLoad: true, showControls: true,
+               showFullscreenCtrl: false, showZoomCtrl: false, compass: false, mouseZoom: true, minHfov: 50, maxHfov: 120, friction: 0.15 },
+    scenes
+  });
+  const place = document.getElementById('place');
+  const menu = document.getElementById('menu');
+  function buildMenu(cur) {
+    menu.innerHTML = '';
+    for (const g of groups) {
+      const ids = tour.order.filter(id => tour.nodes[id].group === g);
+      if (!ids.length) continue;
+      const h = document.createElement('h3'); h.textContent = g; menu.appendChild(h);
+      const grid = document.createElement('div'); grid.className = 'grid';
+      for (const id of ids) {
+        const it = document.createElement('div'); it.className = 'item' + (id === cur ? ' cur' : '');
+        it.innerHTML = '<img loading="lazy" src="' + tour.nodes[id].image.replace('panos/', 'vignettes/') + '" alt="">' + tour.nodes[id].title;
+        it.onclick = () => { viewer.loadScene(id); menu.classList.remove('open'); };
+        grid.appendChild(it);
+      }
+      menu.appendChild(grid);
+    }
+  }
+  function onScene(id) {
+    const n = tour.nodes[id];
+    place.innerHTML = '· <b>' + n.title + '</b> — ' + n.group;
+    buildMenu(id);
+    history.replaceState(null, '', '?lieu=' + id);
+  }
+  viewer.on('scenechange', onScene); onScene(viewer.getScene());
+  document.getElementById('bMenu').onclick = () => menu.classList.toggle('open');
+  const bG = document.getElementById('bGyro');
+  bG.onclick = async () => {
+    try {
+      if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission();
+      if (viewer.isOrientationActive()) { viewer.stopOrientation(); bG.classList.remove('on'); }
+      else { viewer.startOrientation(); bG.classList.add('on'); }
+    } catch (e) { alert('Gyroscope non disponible sur cet appareil.'); }
+  };
+  document.getElementById('bFull').onclick = () => viewer.toggleFullscreen();
+  setTimeout(() => document.getElementById('hint').style.opacity = 0, 3500);
+})();
+</script>
+</body>
+</html>

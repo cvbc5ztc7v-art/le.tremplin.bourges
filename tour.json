@@ -1,0 +1,597 @@
+{
+ "nodes": {
+  "parvis": {
+   "title": "Parvis rue Louis Mallet (la proue)",
+   "group": "Extérieur",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "porche",
+     "text": "Retour : Porche d'entrée",
+     "yaw": 85.0,
+     "pitch": -10
+    },
+    {
+     "target": "cour",
+     "text": "Vers la cour",
+     "yaw": -168.1,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/parvis.jpg"
+  },
+  "porche": {
+   "title": "Porche d'entrée",
+   "group": "Extérieur",
+   "yaw": 176.6,
+   "hotspots": [
+    {
+     "target": "hall",
+     "text": "Retour : Hall d'accueil",
+     "yaw": 177.6,
+     "pitch": 1.0
+    },
+    {
+     "target": "parvis",
+     "text": "Vers la rue",
+     "yaw": -95.0,
+     "pitch": -10
+    },
+    {
+     "target": "parking",
+     "text": "Rampe vers le parking",
+     "yaw": 170.9,
+     "pitch": -2.7
+    },
+    {
+     "target": "cour",
+     "text": "Vers la cour",
+     "yaw": -160.3,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/porche.jpg"
+  },
+  "cour": {
+   "title": "Cour intérieure",
+   "group": "Extérieur",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "polyvalente",
+     "text": "Entrer dans la salle polyvalente",
+     "yaw": -170.8,
+     "pitch": 4.2
+    },
+    {
+     "target": "porche",
+     "text": "Retour : Porche d'entrée",
+     "yaw": 19.7,
+     "pitch": -10
+    },
+    {
+     "target": "parvis",
+     "text": "Retour : Parvis rue Louis Mallet (la proue)",
+     "yaw": 11.9,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/cour.jpg"
+  },
+  "rue_sud": {
+   "title": "Rue au sud (façade enseignement)",
+   "group": "Extérieur",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "circulation",
+     "text": "Entrée de l'enseignement",
+     "yaw": -97.0,
+     "pitch": -5.8
+    }
+   ],
+   "image": "panos/rue_sud.jpg"
+  },
+  "polyvalente": {
+   "title": "Salle polyvalente",
+   "group": "Annexe",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "cour",
+     "text": "Retour : Cour intérieure",
+     "yaw": 9.2,
+     "pitch": -4.2
+    }
+   ],
+   "image": "panos/polyvalente.jpg"
+  },
+  "hall": {
+   "title": "Hall d'accueil",
+   "group": "RdC haut",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "cafeteria",
+     "text": "Cafétéria",
+     "yaw": 156.1,
+     "pitch": -10
+    },
+    {
+     "target": "restaurant",
+     "text": "Restaurant",
+     "yaw": -164.7,
+     "pitch": -10
+    },
+    {
+     "target": "golf",
+     "text": "Simulateur de golf",
+     "yaw": 81.3,
+     "pitch": -10
+    },
+    {
+     "target": "popup",
+     "text": "Pop-up vêtements",
+     "yaw": 43.6,
+     "pitch": -10
+    },
+    {
+     "target": "circulation",
+     "text": "Retour : Circulation RdC bas",
+     "yaw": 88.4,
+     "pitch": -30
+    },
+    {
+     "target": "porche",
+     "text": "Vers le porche",
+     "yaw": -2.4,
+     "pitch": -1.0
+    },
+    {
+     "target": "couloir",
+     "text": "Ascenseur vers la résidence",
+     "yaw": -117.6,
+     "pitch": 30
+    },
+    {
+     "target": "terrasse",
+     "text": "Vers la terrasse",
+     "yaw": 149.3,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/hall.jpg"
+  },
+  "cafeteria": {
+   "title": "Cafétéria",
+   "group": "RdC haut",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "hall",
+     "text": "Sortir : Hall d'accueil",
+     "yaw": -146.5,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/cafeteria.jpg"
+  },
+  "restaurant": {
+   "title": "Restaurant",
+   "group": "RdC haut",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "hall",
+     "text": "Sortir : Hall d'accueil",
+     "yaw": -1.4,
+     "pitch": -10
+    },
+    {
+     "target": "cuisine",
+     "text": "Cuisine",
+     "yaw": -95.4,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/restaurant.jpg"
+  },
+  "cuisine": {
+   "title": "Cuisine",
+   "group": "RdC haut",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "restaurant",
+     "text": "Sortir : Restaurant",
+     "yaw": 64.2,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/cuisine.jpg"
+  },
+  "golf": {
+   "title": "Simulateur de golf",
+   "group": "RdC haut",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "hall",
+     "text": "Sortir : Hall d'accueil",
+     "yaw": -113.1,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/golf.jpg"
+  },
+  "popup": {
+   "title": "Pop-up vêtements",
+   "group": "RdC haut",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "hall",
+     "text": "Sortir : Hall d'accueil",
+     "yaw": -162.5,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/popup.jpg"
+  },
+  "terrasse": {
+   "title": "Terrasse (vue sur le patio)",
+   "group": "RdC haut",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "patio",
+     "text": "Descendre au patio",
+     "yaw": -113.0,
+     "pitch": -30
+    },
+    {
+     "target": "hall",
+     "text": "Retour : Hall d'accueil",
+     "yaw": -30.7,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/terrasse.jpg"
+  },
+  "circulation": {
+   "title": "Circulation RdC bas",
+   "group": "RdC bas",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "muscu",
+     "text": "Salle de musculation",
+     "yaw": -177.9,
+     "pitch": -10
+    },
+    {
+     "target": "boxe",
+     "text": "Salle de boxe",
+     "yaw": -145.1,
+     "pitch": -10
+    },
+    {
+     "target": "danse",
+     "text": "Salle de danse",
+     "yaw": -175.3,
+     "pitch": -10
+    },
+    {
+     "target": "vestiaire",
+     "text": "Vestiaires",
+     "yaw": 125.7,
+     "pitch": -10
+    },
+    {
+     "target": "escalade",
+     "text": "Salle d'escalade",
+     "yaw": -91.8,
+     "pitch": -10
+    },
+    {
+     "target": "studio",
+     "text": "Studio musique",
+     "yaw": -148.5,
+     "pitch": -10
+    },
+    {
+     "target": "cinema",
+     "text": "Cinéma",
+     "yaw": 119.0,
+     "pitch": -10
+    },
+    {
+     "target": "art",
+     "text": "Atelier d'art",
+     "yaw": 34.9,
+     "pitch": -10
+    },
+    {
+     "target": "wc",
+     "text": "Sanitaires",
+     "yaw": 24.3,
+     "pitch": -10
+    },
+    {
+     "target": "hall",
+     "text": "Escalier vers le RdC haut",
+     "yaw": -91.6,
+     "pitch": 30
+    },
+    {
+     "target": "rue_sud",
+     "text": "Retour : Rue au sud (façade enseignement)",
+     "yaw": 83.0,
+     "pitch": 5.8
+    }
+   ],
+   "image": "panos/circulation.jpg"
+  },
+  "muscu": {
+   "title": "Salle de musculation",
+   "group": "RdC bas",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "circulation",
+     "text": "Sortir : Circulation RdC bas",
+     "yaw": -73.1,
+     "pitch": -10
+    },
+    {
+     "target": "patio",
+     "text": "Retour : Patio street workout",
+     "yaw": -42.0,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/muscu.jpg"
+  },
+  "boxe": {
+   "title": "Salle de boxe",
+   "group": "RdC bas",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "circulation",
+     "text": "Sortir : Circulation RdC bas",
+     "yaw": -15.7,
+     "pitch": -10
+    },
+    {
+     "target": "patio",
+     "text": "Retour : Patio street workout",
+     "yaw": 96.6,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/boxe.jpg"
+  },
+  "patio": {
+   "title": "Patio street workout",
+   "group": "RdC bas",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "terrasse",
+     "text": "Retour : Terrasse (vue sur le patio)",
+     "yaw": 67.0,
+     "pitch": 30
+    },
+    {
+     "target": "muscu",
+     "text": "Vers la muscu",
+     "yaw": 138.0,
+     "pitch": -10
+    },
+    {
+     "target": "boxe",
+     "text": "Vers la boxe",
+     "yaw": -83.4,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/patio.jpg"
+  },
+  "danse": {
+   "title": "Salle de danse",
+   "group": "RdC bas",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "circulation",
+     "text": "Sortir : Circulation RdC bas",
+     "yaw": -8.8,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/danse.jpg"
+  },
+  "vestiaire": {
+   "title": "Vestiaires",
+   "group": "RdC bas",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "circulation",
+     "text": "Sortir : Circulation RdC bas",
+     "yaw": -3.3,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/vestiaire.jpg"
+  },
+  "escalade": {
+   "title": "Salle d'escalade",
+   "group": "RdC bas",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "circulation",
+     "text": "Sortir : Circulation RdC bas",
+     "yaw": 58.4,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/escalade.jpg"
+  },
+  "studio": {
+   "title": "Studio musique",
+   "group": "RdC bas",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "circulation",
+     "text": "Sortir : Circulation RdC bas",
+     "yaw": -6.2,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/studio.jpg"
+  },
+  "cinema": {
+   "title": "Cinéma",
+   "group": "RdC bas",
+   "yaw": -135.1,
+   "hotspots": [
+    {
+     "target": "circulation",
+     "text": "Sortir : Circulation RdC bas",
+     "yaw": -170.9,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/cinema.jpg"
+  },
+  "art": {
+   "title": "Atelier d'art",
+   "group": "RdC bas",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "circulation",
+     "text": "Sortir : Circulation RdC bas",
+     "yaw": -164.2,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/art.jpg"
+  },
+  "wc": {
+   "title": "Sanitaires",
+   "group": "RdC bas",
+   "yaw": 0.0,
+   "hotspots": [
+    {
+     "target": "circulation",
+     "text": "Sortir : Circulation RdC bas",
+     "yaw": 123.6,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/wc.jpg"
+  },
+  "couloir": {
+   "title": "Couloir de la résidence (R+2)",
+   "group": "Résidence",
+   "yaw": -0.8,
+   "hotspots": [
+    {
+     "target": "hall",
+     "text": "Retour : Hall d'accueil",
+     "yaw": 62.4,
+     "pitch": -30
+    },
+    {
+     "target": "grand_logement",
+     "text": "Entrer dans le logement",
+     "yaw": 6.9,
+     "pitch": -10
+    },
+    {
+     "target": "petit_logement",
+     "text": "Escalier vers le R+1",
+     "yaw": 6.9,
+     "pitch": -7.4
+    }
+   ],
+   "image": "panos/couloir.jpg"
+  },
+  "grand_logement": {
+   "title": "Grand logement (R+2 / R+3)",
+   "group": "Résidence",
+   "yaw": 158.8,
+   "hotspots": [
+    {
+     "target": "couloir",
+     "text": "Retour : Couloir de la résidence (R+2)",
+     "yaw": -173.1,
+     "pitch": -10
+    }
+   ],
+   "image": "panos/grand_logement.jpg"
+  },
+  "petit_logement": {
+   "title": "Petit logement (R+1 / R+4)",
+   "group": "Résidence",
+   "yaw": 109.4,
+   "hotspots": [
+    {
+     "target": "couloir",
+     "text": "Retour : Couloir de la résidence (R+2)",
+     "yaw": -173.1,
+     "pitch": 7.4
+    }
+   ],
+   "image": "panos/petit_logement.jpg"
+  },
+  "parking": {
+   "title": "Parking",
+   "group": "Sous-sol",
+   "yaw": -2.9,
+   "hotspots": [
+    {
+     "target": "porche",
+     "text": "Retour : Porche d'entrée",
+     "yaw": -9.1,
+     "pitch": 2.7
+    }
+   ],
+   "image": "panos/parking.jpg"
+  }
+ },
+ "order": [
+  "parvis",
+  "porche",
+  "cour",
+  "rue_sud",
+  "polyvalente",
+  "hall",
+  "cafeteria",
+  "restaurant",
+  "cuisine",
+  "golf",
+  "popup",
+  "terrasse",
+  "circulation",
+  "muscu",
+  "boxe",
+  "patio",
+  "danse",
+  "vestiaire",
+  "escalade",
+  "studio",
+  "cinema",
+  "art",
+  "wc",
+  "couloir",
+  "grand_logement",
+  "petit_logement",
+  "parking"
+ ]
+}
