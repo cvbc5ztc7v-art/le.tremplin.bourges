@@ -40,13 +40,13 @@
           text-align: center; z-index: 11; transition: opacity .6s; pointer-events: none; }
   .pnlm-load-box { background: var(--panel) !important; border-radius: 14px !important; }
   .pnlm-controls-container { top: calc(54px + env(safe-area-inset-top)) !important; }
-  #map { position: fixed; left: 12px; bottom: calc(72px + env(safe-area-inset-bottom)); width: min(42vw, 260px); z-index: 8;
+  #map { position: fixed; right: 12px; top: calc(52px + env(safe-area-inset-top)); width: min(42vw, 260px); z-index: 8;
          background: var(--panel); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 6px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   #map .lvl { font: 600 11px Inter, sans-serif; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; margin: 2px 4px 5px; display: flex; justify-content: space-between; }
   #map .lvl span { color: var(--muted); cursor: pointer; }
   #map .wrap { position: relative; border-radius: 9px; overflow: hidden; }
   #map img { width: 100%; display: block; }
-  #map .pin { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #fff; border: 2px solid #3c3836; cursor: pointer; }
+  #map .pin { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #fff; border: 1.5px solid #3c3836; opacity: .8; pointer-events: none; }
   #map .me { position: absolute; width: 0; height: 0; }
   #map .me .cone { position: absolute; left: 0; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px;
          background: conic-gradient(from 60deg, rgba(232,176,74,.75) 0deg 60deg, transparent 60deg 360deg); border-radius: 50%; }
@@ -59,7 +59,7 @@
 <body>
 <div id="pano"></div>
 <header><div class="brand">LE TREMPLIN</div><div class="place" id="place"></div></header>
-<div id="hint">Glissez pour regarder autour de vous<br>Touchez les étiquettes pour vous déplacer</div>
+<div id="hint">Glissez pour regarder autour de vous<br>Utilisez « Lieux » pour vous déplacer</div>
 <div id="menu"></div>
 <div id="map"><div class="lvl"><b id="mapLvl"></b><span id="mapHide">réduire</span></div><div class="wrap"><img id="mapImg" alt="Plan"><div id="pins"></div><div class="me" id="me"><div class="cone" id="cone"></div><div class="dot"></div></div></div></div>
 <div class="bar">
@@ -84,7 +84,7 @@
     }
     scenes[id] = {
       title: n.title, type: 'equirectangular', panorama: n.image, yaw: n.yaw, pitch: 0, hfov: 100,
-      hotSpots: n.hotspots.map(h => ({
+      hotSpots: [].map(h => ({
         pitch: h.pitch, yaw: h.yaw, type: 'scene', sceneId: h.target, cssClass: 'hs',
         createTooltipFunc: (div, txt) => { div.innerHTML = '<div class="pill"><span class="dot">➜</span>' + txt + '</div>'; }, createTooltipArgs: h.text
       }))
@@ -135,7 +135,7 @@
       const o = tour.nodes[oid]; if (oid === id || (o.map || 'EXT') !== key || o.x === undefined) continue;
       const [px, py] = pct(o.x, o.y);
       const p = document.createElement('div'); p.className = 'pin'; p.style.left = px + '%'; p.style.top = py + '%'; p.title = o.title;
-      p.onclick = () => viewer.loadScene(oid); pins.appendChild(p);
+      pins.appendChild(p);
     }
     const [mx, my] = pct(n.x, n.y); me.style.left = mx + '%'; me.style.top = my + '%';
   }
